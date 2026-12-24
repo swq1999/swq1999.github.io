@@ -5,7 +5,7 @@ const $ = (s, el = document) => el.querySelector(s);
 
 // A simulated lift with two noisy sensors, and three ways of guessing the floor from them.
 export function startLab(rig) {
-  const PAD = 48, N = Math.round(14 / DT), lift = createLift({ floor: 2 });
+  const PAD = 56, N = Math.round(14 / DT), lift = createLift({ floor: 2 });
   const acc = [], baro = [], band = [], keys = $('.keys', rig), tower = $('#tower'), plotA = $('#plot-acc'), plotB = $('#plot-baro');
   const cells = [...rig.querySelectorAll('.guesses>div')].map(d => [d.dataset.g, d, $('b', d), $('span', d)]);
   let det = createDetector({ floor: 2 }), out, owed = 0, rest = 0, wait = 1.6, next = 0;
@@ -49,7 +49,7 @@ export function startLab(rig) {
     c.globalAlpha = 1; c.font = '400 12px "Martian Mono", monospace'; c.textBaseline = 'middle'; c.textAlign = 'right';
     c.strokeStyle = T.line; c.fillStyle = T.dim; c.lineWidth = 1; c.beginPath();
     for (const v of ticks) { const y = Math.round(Y(v)) + .5; c.moveTo(L, y); c.lineTo(w, y); if (L) c.fillText(String(v).replace('-', '−'), L - 10, y); }
-    c.stroke(); c.textAlign = 'left'; if (h > 56 && w > 130) c.fillText(unit, L + 8, h - 10);
+    c.stroke(); c.textAlign = 'left'; if (h > 56) c.fillText(w < 200 ? unit.split(' ')[0] : unit, L + 8, h - 10);
     c.beginPath(); const skip = Math.max(1, Math.floor(N / (w - L)));
     for (let i = 0; i < data.length; i += skip) c.lineTo(X(i), Y(data[i]));
     c.strokeStyle = T.wires[6]; c.lineWidth = 1.6; c.stroke();

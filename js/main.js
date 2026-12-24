@@ -19,15 +19,18 @@ document.fonts?.ready.then(() => onTheme.forEach(f => f()));
 
 /* ---- where you are ---- */
 const parts = $$('main > section'), links = new Map($$('.bar nav a').map(a => [a.hash.slice(1), a]));
-let tops = [], current = null, queued = false;
+let tops = [], current = null, queued = false, last = 0, end = 0;
 const place = () => {
   queued = false; document.body.classList.toggle('moved', scrollY > 6);
+  const now = Math.max(0, Math.min(scrollY, end - innerHeight)), moved = now - last;            // clamped, so a bounce at either end doesn't count
+  if (now < 80) document.body.classList.remove('tucked'); else if (Math.abs(moved) > 6) document.body.classList.toggle('tucked', moved > 0);
+  if (Math.abs(moved) > 6) last = now;                                                          // phones hide the bar on the way down
   const y = scrollY + innerHeight * 0.45; let i = 0; while (i < tops.length - 1 && tops[i + 1] <= y) i++;
   if (parts[i].id === current) return;
   links.get(current)?.removeAttribute('aria-current'); current = parts[i].id; links.get(current)?.setAttribute('aria-current', 'true');
   parts[i].classList.add('live'); document.body.classList.toggle('at-top', i === 0);        // the signal runs down that wire once
 };
-const measure = () => { tops = parts.map(p => p.offsetTop); place(); };
+const measure = () => { tops = parts.map(p => p.offsetTop); end = root.scrollHeight; place(); };
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(place); } }, { passive: true });
 new ResizeObserver(measure).observe(document.body); addEventListener('resize', measure);
 $$('.bar nav a').forEach((a, i) => { a.onpointerenter = () => device.light(6 - i); a.onpointerleave = () => device.light(-1); });
