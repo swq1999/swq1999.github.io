@@ -1,500 +1,278 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<link href = "styles.css" rel = "stylesheet" type = "text/css">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-        <style type="text/css">
-            @font-face {
-                font-family: Roboto;
-                src: url(fonts/Roboto_Condensed/RobotoCondensed-Regular.ttf);
-            }
-            @font-face {
-                font-family: Roboto-bold;
-                src: url(fonts/Roboto_Condensed/RobotoCondensed-Bold.ttf);
-            }
-            @font-face {
-                font-family: Roboto-light;
-                src: url(fonts/Roboto_Condensed/RobotoCondensed-Light.ttf);
-            }
-        </style>
-        <script src="https://kit.fontawesome.com/5929f0ffef.js" crossorigin="anonymous"></script>
-        <title>SWQ</title> 
-	</head> 
-	<body class="gridContainer"> 
-		<div id="header">
-			<div class="container">
-                <nav id="myNav">
-                    <img src="logos/black.png" class="logo">
-                    <ul id="sidemenu">
-                        <li><a href="#header">Home</a></li>
-                        <li><a href="#about">About Me</a></li>
-                        <li><a href="#skillEdu">My Skills</a></li>
-                        <li><a href="#portfolio">My Projects</a></li>
-                        <li><a href="#contact">Contact Me</a></li>
-                        <i class="fa-sharp fa-solid fa-xmark" id="closeBtn" onclick="closeMenu()"></i>
-                    </ul>
-                    <i class="fa-sharp fa-solid fa-bars" id="openBtn" onclick="openMenu()"></i>
-                </nav>
-                <section class="banner"></section>
-                <div class="header-text">
-                    <p> Software Engineer </p>
-                    <h1>Hi, I am <span>Wajahat.</span></h1>
-                    <a href="images/ResumeSWQ.pdf" download class="btn btn2">Download CV</a>
-                </div>
-            </div>
-        </div> 
-        <!------------------------------------- ABOUT -------------------------------------->
-        <div id="about">
-            <div class="container">
-                <div id="row">
-                    <div class="about-col-1">
-                        <img src="images/me.png">
-                    </div>
-                    <div class="about-col-2">
-                        <h1 class="sub-title">About Me</h1>
-                        <p style="text-align: justify;">
-                            Software engineer specializing in AI and full-stack development, experienced in building and deploying 
-							AI-driven web applications and ML/LLM models. Proficient with React, Node.js / FastAPI, Python, Docker 
-							and AWS; skilled in data pipelines, OCR/CV, model integration and performance tuning, and in 
-							leading/mentoring teams to ship reliable, scalable solutions. 
-							<br>
-							<br>
-							I’ve delivered end-to-end systems spanning SaaS platforms, LLM-powered applications, computer vision pipelines, 
-							embedded AI on Raspberry Pi, and production-grade web apps. I bring a strong blend of software engineering, 
-							applied AI/​ML, DevOps and hardware–software integration — along with hands-on leadership, stakeholder communication, 
-							and a bias toward building practical, production-ready solutions that actually ship.
-                        </p>
-                    </div>
-                </div>
-                <!------------------------------ SKILLS AND EDUCATION --------------------------------->
-                <div id="skillEdu">
-                    <div class="tab-titles">
-                        <p class="tab-links active-link" onclick="openTab('skills')">Skills</p>
-                        <p class="tab-links" onclick="openTab('education')">Education</p>
-                        <p class="tab-links" onclick="openTab('experience')">Experience</p>
-                    </div>
-                    <div class="tab-contents active-tab" id="skills">
-                        <div class="java">
-                            <h2>Java</h2>
-                            <div class="progress">
-                                <div class="a"></div>
-                            </div>
-                        </div>
-                        <div class="python">
-                            <h2>Python</h2>
-                            <div class="progress">
-                                <div class="b"></div>
-                            </div>
-                        </div>
-                        <div class="html">
-                            <h2>HTML • CSS</h2>
-                            <div class="progress">
-                                <div class="c"></div>
-                            </div>
-                        </div>
-                        <div class="php">
-                            <h2>PHP</h2>
-                            <div class="progress">
-                                <div class="d"></div>
-                            </div>
-                        </div>
-                        <div class="javascript">
-                            <h2>JavaScript</h2>
-                            <div class="progress">
-                                <div class="e"></div>
-                            </div>
-                        </div>
-                        <div class="c-lang">
-                            <h2>C#</h2>
-                            <div class="progress">
-                                <div class="f"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tab-contents" id="education">
-                        <div class="edu">
-                            <h4>2021 - 2024</h4>
-                            <h2>BSc Computer Science with AI</h2>
-                            <p> 
-                                Northumbria University, Newcastle Upon Tyne <br>
-                            </p>
-                            <p> 
-                                <span style="font-family: Roboto-bold">
-                                    Grade:
-                                </span> First Class <br>
-                                <a class="view-btn" data-modal-id="myModal" data-image-src="images/degree.jpg" data-image-alt="Degree Certificate">View Certificate</a>
-                            </p>
-                        </div>
-                        <div class="edu">
-                            <h4>2023</h4>
-                            <h2>CS50P - Programming with Python</h2>
-                            <p> 
-                                HarvardX - Cambridge, Massachusetts <br>
-                            </p>
-                            <a class="view-btn" data-modal-id="myModal" data-image-src="images/CS50P.png" data-image-alt="HarvardX Certificate">View Certificate</a>
-                        </div>
-                        <div class="edu">
-                            <h4>2019 - 2020</h4>
-                            <h2>Bachelor's in Accounting & Finance</h2>
-                            <p> 
-                                SEGi University, Kota Damansara <br>
-                                <span style="font-family: Roboto-bold">First Year Grade:</span> 3.91 CGPA
-                            </p>
-                        </div>
-                        <div class="edu">
-                            <h4>2018 - 2019</h4>
-                            <h2>Foundation in Commerce</h2>
-                            <p> 
-                                SEGi College, Subang Jaya <br>
-                            </p>
-                            <p> 
-                                <span style="font-family: Roboto-bold">
-                                    <a class="view-btn" data-modal-id="myModal" data-image-src="images/FoundationGrade.jpg" data-image-alt="Foundation In Commerce Grade">Grade: </a>
-                                </span> 3.86 CGPA <br>
-                                <a class="view-btn" data-modal-id="myModal" data-image-src="images/FoundationCertificate.jpg" data-image-alt="Foundation In Commerce Certificate">View Certificate</a>
-                            </p>
-                        </div>
-                        <div class="edu">
-                            <h4>2015 - 2017</h4>
-                            <h2>Senior School Certificate (A-Levels)</h2>
-                            <p> 
-                                Delhi Public School, Jeddah <br>
-                                <span style="font-family: Roboto-bold">Grade:</span> Second class
-                            </p>
-                        </div>
-                    </div>
-                    <!-- EXPERIENCE -->
-                    <div class="tab-contents" id="experience">
-                        <div class="cert">
-                            <h4>Dec 2024 - Current</h4>
-                            <h2>Technical Lead</h2>
-                            <p> 
-                                <span>Assem Mahmoud Alireza Establishment</span> · Full-Time
-                            </p>
-                        </div>
-                        <div class="cert">
-                            <h4>Sept 2023 - Oct 2024</h4>
-                            <h2>Data Scientist</h2>
-                            <p> 
-                                <a href="https://wehearyouasl.com/" target="_blank">We Hear You, LLC</a> · Part-Time
-                            </p>
-                        </div>
-                        <div class="cert">
-                            <h4>May 2023 - Sept 2023 </h4>
-                            <h2>Machine Learning Engineer</h2>
-                            <p> 
-                                <a href="https://wehearyouasl.com/" target="_blank">We Hear You, LLC</a> · Internship
-                            </p>
-                            
-                        </div>
-                        
-                        <!-- <div class="cert">
-                            <h4>2023</h4>
-                            <h2>Another CERTIFICATE</h2>
-                            <p> 
-                                TESTX - INTO TO TEST <br>
-                            </p>
-                            <a class="view-btn" data-modal-id="myModal" data-image-src="images/bg2.jpg" data-image-alt="TestX Certificate">VIEW</a>
-                        </div> -->
-                       
-                    </div>
-                </div>
-            </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wajahat Quadri, software engineer</title>
+<meta name="description" content="Syed Wajahat Quadri is a software engineer in Jeddah who builds AI products end to end: the model, the app around it and the hardware it runs on.">
+<meta name="theme-color" content="#fce44d">
+<link rel="canonical" href="https://swq1999.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://swq1999.github.io/">
+<meta property="og:title" content="Wajahat Quadri, software engineer">
+<meta property="og:description" content="Take the lift down through my work: embedded AI, computer vision and full-stack products.">
+<meta property="og:image" content="https://swq1999.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/wajahat.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Syed Wajahat Quadri","jobTitle":"Software Engineer","url":"https://swq1999.github.io/","address":{"@type":"PostalAddress","addressLocality":"Jeddah","addressCountry":"SA"},"alumniOf":"Northumbria University","sameAs":["https://www.linkedin.com/in/swq17/","https://github.com/swq1999"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#floor-3">Skip to projects</a>
+
+<!-- The lift: it stays put while the building scrolls past it. -->
+<div class="weight" aria-hidden="true"></div>
+<div class="car" aria-hidden="true">
+  <svg viewBox="0 0 96 132">
+    <rect class="car-body" x="2" y="6" width="92" height="124" rx="3"/>
+    <rect class="car-in" x="9" y="14" width="78" height="108"/>
+    <path class="car-light" d="M22 14h52l8 108H14z"/>
+    <g class="rider">
+      <path d="M34 122V88c0-9 6-14 14-14s14 5 14 14v34z" fill="#fff"/>
+      <path d="M38 122v-14h20v14z" fill="#374151"/>
+      <path d="M43 66h10v10c0 3-2 5-5 5s-5-2-5-5z" fill="#c98f66"/>
+      <path d="M37 52c0-8 4-13 11-13s11 5 11 13v6c0 8-5 14-11 14s-11-6-11-14z" fill="#dba27a"/>
+      <path d="M34 55c-3-12 3-21 14-21 12 0 17 9 14 21-2-3-2-7-4-9-6 2-14 1-19-1-2 3-3 7-5 10z" fill="#1e1a1a"/>
+      <g fill="none" stroke="#1e2733" stroke-width="1.4"><circle cx="43" cy="57" r="3.6"/><circle cx="53" cy="57" r="3.6"/><path d="M46.6 57h2.800"/></g>
+      <path d="M44 65.500c2.500 2 5.500 2 8 0" fill="none" stroke="#7a4630" stroke-width="1.300" stroke-linecap="round"/>
+    </g>
+    <clipPath id="cc"><path d="M9 14h78v108H9z"/></clipPath><g class="car-doors" clip-path="url(#cc)"><rect class="cd-l" x="9" y="14" width="39" height="108"/><rect class="cd-r" x="48" y="14" width="39" height="108"/></g>
+    <rect class="car-top" x="30" y="0" width="36" height="7"/>
+  </svg>
+</div>
+
+<nav class="panel" aria-label="Floors">
+  <output class="readout" aria-hidden="true"><i></i><b>5</b></output>
+  <a href="#floor-5" data-f="5"><b>5</b><span>Hello</span></a>
+  <a href="#floor-4" data-f="4"><b>4</b><span>The lift</span></a>
+  <a href="#floor-3" data-f="3"><b>3</b><span>Projects</span></a>
+  <a href="#floor-2" data-f="2"><b>2</b><span>Experience</span></a>
+  <a href="#floor-1" data-f="1"><b>1</b><span>About</span></a>
+  <a href="#floor-0" data-f="0"><b>G</b><span>Contact</span></a>
+</nav>
+
+<main>
+
+<!-- 5 -->
+<section class="floor f5" id="floor-5" data-f="5" aria-labelledby="h5">
+  <div class="bay" aria-hidden="true"><i class="landing"></i></div>
+  <div class="hero">
+    <div class="hero-text">
+      <svg class="logo" viewBox="1.8 -36.100 90.700 42.500" role="img" aria-label="SWQ"><path d="M17.870-9.330Q17.870-11.500 16.760-12.610 15.650-13.720 12.720-14.920 7.370-16.940 5.030-19.670 2.690-22.390 2.690-26.100 2.690-30.590 5.870-33.310 9.060-36.040 13.960-36.040 17.240-36.040 19.800-34.660 22.360-33.280 23.740-30.760 25.120-28.250 25.120-25.050L17.970-25.050Q17.970-27.540 16.910-28.850 15.840-30.150 13.840-30.150 11.960-30.150 10.910-29.040 9.860-27.930 9.860-26.050 9.860-24.580 11.040-23.400 12.210-22.220 15.190-20.950 20.390-19.070 22.740-16.330 25.100-13.600 25.100-9.380 25.100-4.740 22.140-2.120 19.190 .490 14.110 .490 10.670 .490 7.840-.930 5-2.340 3.410-4.980 1.810-7.620 1.810-11.210L9.010-11.210Q9.010-8.130 10.210-6.740 11.400-5.350 14.110-5.350 17.870-5.350 17.870-9.330ZM48.780-35.550 52.950-13.210 56.320-35.550 63.430-35.550 57.100 0 49.900 0 45.750-20.950 41.650 0 34.420 0 28.070-35.550 35.230-35.550 38.570-13.230 42.750-35.550ZM92.300-20.970 92.300-15.010Q92.300-6.200 87.540-2.200L92.450 2.200 87.930 6.350 81.390 .370 79.510 .490Q73.480 .490 70.080-3.600 66.670-7.690 66.650-14.920L66.650-20.480Q66.650-27.810 70.040-31.920 73.430-36.040 79.460-36.040 85.350-36.040 88.760-32.080 92.180-28.130 92.300-20.970ZM85.100-14.840 85.100-20.530Q85.100-25.390 83.710-27.710 82.320-30.030 79.460-30.030 76.610-30.030 75.240-27.770 73.870-25.510 73.820-20.900L73.820-15.010Q73.820-10.130 75.230-7.810 76.630-5.490 79.510-5.490 82.320-5.490 83.700-7.800 85.080-10.110 85.100-14.840Z"/></svg>
+      <h1 id="h5">Wajahat<br>Quadri</h1>
+      <p class="lead">I’m a software engineer in Jeddah. I build AI products end to end: the model, the app around it and, when it needs one, the hardware it runs on.</p>
+      <p class="actions"><a class="btn" href="#floor-4">Take the lift down</a> <a class="btn line" href="images/ResumeSWQ.pdf" download>Download CV</a></p>
+    </div>
+    <div class="portal">
+      <div class="portal-sign" aria-hidden="true"><i></i><b>5</b></div>
+      <div class="frame">
+        <div class="cab">
+          <img src="assets/img/wajahat.webp" width="1024" height="1024" alt="Wajahat, smiling, in a dark suit and blue tie, standing in an open lift">
         </div>
+        <i class="door l"></i><i class="door r"></i>
+      </div>
+      <a class="call" href="#floor-4" aria-label="Call the lift down to floor 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-8 10z"/></svg></a>
+    </div>
+  </div>
+</section>
 
-        <!--MODAL-->
-        <div id="myModal" class="modal">
-            <span class="close">&times;</span>
-            <img class="modal-content" id="img" src="">
-            <div id="caption"></div>
-        </div>
+<!-- 4 -->
+<section class="floor f4" id="floor-4" data-f="4" aria-labelledby="h4">
+  <div class="bay" aria-hidden="true"><i class="landing"></i></div>
+  <span class="num" aria-hidden="true">4</span>
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="h4">Teaching a lift to know what floor it’s on</h2>
+      <div>
+        <p class="lead">At <a href="https://www.hnhmena.com/">H&amp;H Technology</a> I built a device that rides in a commercial lift and works out the floor by itself. It’s a Raspberry Pi 5 with an accelerometer and a barometer, and it runs the whole detection on board in 5 milliseconds.</p>
+        <p>Neither sensor can do it alone. Send this one somewhere and see why.</p>
+      </div>
+    </div>
 
-        <!------------------------------------- MY WORK ---------------------------------------->
-        <div id="portfolio">
-            <div class="container">
-                <h1 class="sub-title">My Projects</h1>
-                <div class="work-list">
-                    
-                    <div class="work active">
-                        <img src="images/robot.jpg">
-                        <div class="layer">
-                            <h3>Generative Toolbox</h3>
-                            <p>
-                                A web application with free AI tools. 
-                            </p>
-                            <div class="prnt">
-                                <a href="https://www.generativetoolbox.com/" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="work active">
-                        <img src="images/face.jpg">
-                        <div class="layer">
-                            <h3>Facial Recognition Attendance System</h3>
-                            <p>
-                                CNN face classification for attendance systems.
-                            </p>
-                            <div class="prnt">
-                                <a href="https://github.com/swq1999/facial-recognition-attendance-system" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
+    <div class="rig" id="rig">
+      <div class="rig-shaft">
+        <div class="tower" role="group" aria-label="Send the demo lift to a floor"><i class="tcar"></i></div>
+      </div>
+      <div class="rig-plots">
+        <figure><figcaption><b>Accelerometer</b><span>feels starts and stops</span></figcaption><canvas id="plot-acc" role="img" aria-label="Live accelerometer trace. It jumps when the lift speeds up or slows down and sits near zero otherwise."></canvas></figure>
+        <figure><figcaption><b>Barometer</b><span>pressure drops as you climb, and drifts with the weather</span></figcaption><canvas id="plot-baro" role="img" aria-label="Live air pressure trace. It steps down as the lift climbs and wanders slowly with the weather."></canvas></figure>
+      </div>
+      <dl class="guesses">
+        <div data-g="baro"><dt>Barometer alone says</dt><dd><b>1</b><span></span></dd></div>
+        <div data-g="accel"><dt>Accelerometer alone says</dt><dd><b>1</b><span></span></dd></div>
+        <div data-g="both"><dt>Both together say</dt><dd><b>1</b><span></span></dd></div>
+      </dl>
+      <p class="note">A simulation I can show in public, not the production code. Noise is typical for these sensors and the weather is sped up. In 2,000 simulated stops, the barometer alone was right 29% of the time, the accelerometer 2%, and both together every time.</p>
+    </div>
 
-                    <div class="work active">
-                        <img src="images/teacher.png">
-                        <div class="layer">
-                            <h3>SignPal</h3>
-                            <p>
-                                AI sign langauge translator in python.
-                            </p>
-                            <div class="prnt">
-                                <a href="https://github.com/Bothal-AI/sign-language-converter-code" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
+    <div class="three">
+      <div><h3>Health monitoring</h3><p>Every lift streams live readings into a time-series log, with an admin portal that shows anomalies and the state of each device.</p></div>
+      <div><h3>The screen inside</h3><p>A kiosk and content system for the display in the cab. Content updates remotely and keeps running locally in containers.</p></div>
+      <div><h3>The box itself</h3><p>I designed and 3D-printed the housing that packs the Pi and both sensors into one compact unit.</p></div>
+    </div>
+  </div>
+</section>
 
-                    <div class="work active">
-                        <img src="images/match.jpg">
-                        <div class="layer">
-                            <h3>MediMatch</h3>
-                            <p>
-                                An AI-Powered Matching Engine.
-                            </p>
-                            <div class="prnt">
-                                <a href="https://github.com/KV6002-Team-Project-AI" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
+<!-- 3 -->
+<section class="floor f3" id="floor-3" data-f="3" aria-labelledby="h3">
+  <div class="bay" aria-hidden="true"><i class="landing"></i></div>
+  <span class="num" aria-hidden="true">3</span>
+  <div class="wrap">
+    <h2 id="h3">Projects</h2>
 
-                    <div class="work active">
-                        <img src="images/pedestrian.jpg">
-                        <div class="layer">
-                            <h3>Human Detection in Surveillance Systems</h3>
-                            <p>
-                                A Comparative Analysis of YOLOv2, YOLOv3, and SSD: An IEEE Research Paper.
-                            </p>
-                            <div class="prnt">
-                                <a href="https://github.com/swq1999/matlab-assessment-code" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
+    <article class="feature sign">
+      <div class="stage" id="hand-stage">
+        <video id="cam" playsinline muted hidden></video>
+        <canvas id="hand" role="img" aria-label="A hand drawn as 21 tracked points, counting from one to five"></canvas>
+        <p class="stage-msg" id="hand-msg" role="status">What the model sees: 21 points</p>
+      </div>
+      <div class="feature-text">
+        <h3>SignPal</h3>
+        <p>A sign language translator that reads the American Sign Language alphabet from a webcam. It finds the hand, crops it onto a plain square so distance and background stop mattering, then a Keras model names the letter. It covers 24 letters, since J and Z need movement.</p>
+        <p>I went on to do the same kind of work at WeHearYou for over a year, first as an intern and then in a data role.</p>
+        <p><strong>Try hand tracking here.</strong> Hold up one to five fingers and the lift takes you to that floor. A fist takes you to the ground.</p>
+        <p class="actions"><button class="btn" id="cam-btn" type="button">Ride by hand</button> <a class="btn line" href="https://github.com/Bothal-AI/sign-language-converter-code">SignPal code</a></p>
+        <p class="note">Uses your camera. The video never leaves this page. Loads about 17 MB the first time.</p>
+      </div>
+    </article>
 
-                    <div class="work active">
-                        <img src="images/calc.jpg">
-                        <div class="layer">
-                            <h3>Java Calculator</h3>
-                            <p>
-                                A calculator built using Java in Apache NetBeans IDE 15.
-                            </p>
-                            <a href="https://github.com/swq1999/java-calculator" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                    </div>
+    <article class="feature gym">
+      <div class="stage">
+        <svg id="gym" viewBox="0 0 520 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A side-on figure doing a squat with its joints marked and the knee angle measured"></svg>
+      </div>
+      <div class="feature-text">
+        <h3>Gym Bro AI</h3>
+        <p>A training partner that watches your form and counts your reps, built at H&amp;H with OpenCV. The model runs on the device, and each session shows up in the admin portal.</p>
+        <p>The trick is counting only the good ones. Squat this figure yourself: a rep counts when the knee closes past 95° and opens again.</p>
+        <label class="slide" for="squat"><span>Squat depth</span><input id="squat" type="range" min="0" max="100" value="0"></label>
+        <p class="tally"><b id="reps">0</b> <span id="form" role="status">Stand tall, then go down.</span></p>
+      </div>
+    </article>
 
-                    <div class="work active">
-                        <img src="images/game.jpg">
-                        <div class="layer">
-                            <h3>Hangman</h3>
-                            <p>
-                                A hangman game created using Python in VS Code. 
-                            </p>
-                            <a href="https://github.com/swq1999/hangman-game" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                    </div>
+    <div class="board">
+      <a class="row" href="https://generativetoolbox.vercel.app/">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><g class="k"><rect x="14" y="14" width="52" height="42"/><rect x="74" y="14" width="52" height="42"/><rect x="134" y="14" width="52" height="42"/><rect x="14" y="64" width="52" height="42"/><rect x="134" y="64" width="52" height="42"/></g><rect class="a" x="74" y="64" width="52" height="42"/><path class="w" d="M100 70c2 10 5 13 15 15-10 2-13 5-15 15-2-10-5-13-15-15 10-2 13-5 15-15z"/></svg>
+        <div><h3>Generative Toolbox</h3><p>A web product that puts a set of generative AI tools in one place. I built and launched it on Google Gemini, with Supabase behind it.</p></div><span>2025</span>
+      </a>
+      <a class="row" href="https://github.com/KV6002-Team-Project-AI/MediMatch">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect class="k" x="56" y="16" width="70" height="92" transform="rotate(-9 91 62)"/><g transform="rotate(8 112 62)"><rect class="a" x="78" y="12" width="70" height="92"/><circle class="w" cx="113" cy="42" r="14"/><path class="w" d="M90 74h46v7H90zM90 87h30v7H90z"/></g><path class="s" d="M160 60h26m-9-9 9 9-9 9"/></svg>
+        <div><h3>MediMatch</h3><p>Matches volunteers to medical research studies with a swipe. A university team build in Django, FastAPI and React, with language models pulling allergies, medication and lifestyle out of plain text. I worked on the research and matches pages and the API between front and back.</p></div><span>2024</span>
+      </a>
+      <a class="row" href="https://github.com/swq1999/facial-recognition-attendance-system">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><path class="k" d="M100 12c24 0 36 16 36 42 0 32-18 54-36 54S64 86 64 54c0-26 12-42 36-42z"/><path class="s" d="M46 34V8h26M154 34V8h-26M46 86v26h26M154 86v26h-26"/><g class="a"><circle cx="85" cy="50" r="5"/><circle cx="115" cy="50" r="5"/><circle cx="100" cy="68" r="5"/><circle cx="88" cy="84" r="5"/><circle cx="112" cy="84" r="5"/></g></svg>
+        <div><h3>Face attendance</h3><p>Check in by looking at a camera. One stage finds the face, a CNN I trained recognises who it is, and new staff can be added from the app. It reached 83% accuracy from 175 scraped images per person.</p></div><span>2024</span>
+      </a>
+      <div class="row">
+        <div class="bars" role="img" aria-label="Accuracy: my model 77 percent, Google Dialogflow 79 percent"><p><i style="width:77%"></i><b>Mine 77%</b></p><p><i class="alt" style="width:79%"></i><b>Dialogflow 79%</b></p></div>
+        <div><h3>My chatbot against Google’s</h3><p>For my final-year study I built two chatbots, one from scratch as a small dense network and one on Google Dialogflow, then measured both. Mine finished two points behind.</p></div><span>2024</span>
+      </div>
+      <a class="row" href="https://github.com/swq1999/matlab-assessment-code">
+        <div class="bars" role="img" aria-label="Average precision: YOLOv2 0.70, SSD 0.70, YOLOv3 0.65"><p><i style="width:70%"></i><b>YOLOv2 0.70</b></p><p><i class="alt" style="width:70%"></i><b>SSD 0.70</b></p><p><i class="alt" style="width:65%"></i><b>YOLOv3 0.65</b></p></div>
+        <div><h3>When the older model wins</h3><p>I trained three detectors to spot people in public spaces. With only 500 training images, the smaller YOLOv2 beat its successor on precision and had the lowest miss rate of the three. Written up as a coursework paper.</p></div><span>2023</span>
+      </a>
+    </div>
+    <p class="early">Where it started: <a href="https://github.com/swq1999/hangman-game">hangman</a>, an <a href="https://github.com/swq1999/addition-game">addition game</a>, a calculator in <a href="https://github.com/swq1999/java-calculator">Java</a> and another in <a href="https://github.com/swq1999/python-calculator">Python</a>, a <a href="https://github.com/swq1999/music-records-website">music records site</a> and my <a href="https://github.com/swq1999/toy-website">first web page</a>.</p>
+  </div>
+</section>
 
-                    <div class="work active">
-                        <img src="images/scale.jpg">
-                        <div class="layer">
-                            <h3>Addition Game</h3>
-                            <p>
-                                I created this as part of an online python course on edX.
-                            </p>
-                            <div class="prnt">
-                                <a href="https://github.com/swq1999/addition-game" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
+<!-- 2 -->
+<section class="floor f2" id="floor-2" data-f="2" aria-labelledby="h2">
+  <div class="bay" aria-hidden="true"><i class="landing"></i></div>
+  <span class="num" aria-hidden="true">2</span>
+  <div class="wrap">
+    <h2 id="h2">Experience</h2>
+    <div class="jobs">
+      <div class="years" aria-hidden="true"><i style="left:0">2023</i><i style="left:25%">2024</i><i style="left:50%">2025</i><i style="left:75%">2026</i></div>
+      <article>
+        <div class="span" aria-hidden="true"><i class="now" style="left:58.300%;right:0"></i></div>
+        <header><h3>Lead Technical Engineer</h3><p><a href="https://www.hnhmena.com/">H&amp;H Technology</a>, Jeddah<br>May 2025 to now</p></header>
+        <p>Embedded AI for lifts, from the first breadboard to the admin portal. I also lead technical consultations with clients, deliver the proofs of concept and mentor junior engineers.</p>
+      </article>
+      <article>
+        <div class="span" aria-hidden="true"><i class="now" style="left:70.800%;right:0"></i></div>
+        <header><h3>IT Support</h3><p><a href="https://www.sbg.com.sa/en">Saudi Binladen Group</a>, Jeddah<br>November 2025 to now</p></header>
+        <p>First and second line support across hardware, networks and enterprise software, standing in as section head when needed.</p>
+      </article>
+      <article>
+        <div class="span" aria-hidden="true"><i style="left:47.900%;width:8.300%"></i></div>
+        <header><h3>Technical Lead</h3><p><a href="https://alireza.com/">Assem Mahmoud Alireza Establishment</a>, Jeddah<br>December 2024 to March 2025</p></header>
+        <p>Led an R&amp;D team building AI agents for financial analysis, document drafting and executive work. I fine-tuned and distilled language models, set up retrieval over company knowledge, built the React and FastAPI app around them, and assembled the workstation that ran them in-house.</p>
+      </article>
+      <article>
+        <div class="span" aria-hidden="true"><i style="left:8.300%;width:31.200%"></i></div>
+        <header><h3>Machine learning intern, then data analyst</h3><p><a href="https://wehearyouopensdoors.com/">WeHearYou</a>, USA, remote<br>May 2023 to July 2024</p></header>
+        <p>Built the gesture dataset and keypoint pipeline behind a sign language translator, made an Android prototype with the model running inside it, and stayed on to look after the data and the models in production.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-                    <div class="work active">
-                        <img src="images/pyCalc.jpg">
-                        <div class="layer">
-                            <h3>Python Calculator</h3>
-                            <p>
-                                A Python calculator with a modern UI.
-                            </p>
-                            <div class="prnt">
-                                <a href="https://github.com/swq1999/python-calculator" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
+<!-- 1 -->
+<section class="floor f1" id="floor-1" data-f="1" aria-labelledby="h1a">
+  <div class="bay" aria-hidden="true"><i class="landing"></i></div>
+  <span class="num" aria-hidden="true">1</span>
+  <div class="wrap about">
+    <figure class="casual"><img src="assets/img/wajahat-casual.webp" width="800" height="800" loading="lazy" alt="Wajahat in a white T-shirt and round glasses"></figure>
+    <div class="about-text">
+      <h2 id="h1a">I started out in accounting</h2>
+      <p class="lead">After school in Jeddah I moved to Malaysia for a foundation in commerce, then a first year of accounting and finance. I finished that year with a 3.91 GPA, then changed direction.</p>
+      <p>I moved to Newcastle to study computer science with AI at Northumbria University, and graduated in 2024 with <button class="link" type="button" data-cert="assets/img/degree.webp" data-alt="Degree certificate: Bachelor of Science with First Class Honours in Computer Science with Artificial Intelligence, Northumbria University, 24 June 2024">first class honours</button>. Now I’m back in Jeddah, working on everything from language models to the sensors in a lift.</p>
+      <p>I speak English, Arabic, Hindi and Urdu.</p>
+    </div>
+    <div class="kit">
+      <h3>What I work with</h3>
+      <dl>
+        <div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, C, C#, Java, PHP, SQL</dd></div>
+        <div><dt>AI and vision</dt><dd>TensorFlow, Keras, OpenCV, MediaPipe, retrieval, agents, fine-tuning, distillation</dd></div>
+        <div><dt>Web</dt><dd>React, Node.js, FastAPI, Django, Laravel, REST, GraphQL</dd></div>
+        <div><dt>Data and servers</dt><dd>PostgreSQL, MySQL, Redis, Supabase, Docker, AWS EC2, Linux, CI/CD</dd></div>
+        <div><dt>Hardware</dt><dd>Raspberry Pi, Arduino, sensors, device telemetry, 3D printing</dd></div>
+      </dl>
+    </div>
+    <div class="certs">
+      <h3>Certificates</h3>
+      <ul>
+        <li><button class="link" type="button" data-cert="assets/img/cs50p.webp" data-alt="CS50P certificate, Introduction to Programming with Python, 2023">CS50P, Programming with Python</button> HarvardX</li>
+        <li><a href="https://www.credly.com/badges/37cf10bf-1121-4851-8429-cea57a07a54a">AI Fundamentals</a> IBM</li>
+        <li><a href="https://www.credly.com/badges/e7a8accf-94c7-4ee1-b285-766c10a1fd16">Data Fundamentals</a> IBM</li>
+        <li><a href="https://www.linkedin.com/learning/certificates/3622cbfb91b080d6056b30087f1adb1c98495934dee03de737dc6e7a7d98c2b9">Laravel Essentials</a> LinkedIn</li>
+        <li><a href="https://www.linkedin.com/learning/certificates/7959d9ce6fe467e83edfdb7cac34571c1b1ebae1807766b196c65a1c2aa65199">Git Essentials</a> LinkedIn</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-                    <div class="work active">
-                        <img src="images/ip.jpg">
-                        <div class="layer">
-                            <h3>Toy Website</h3>
-                            <p>
-                                I created this for my Web development Module at university.
-                            </p>
-                            <div class="prnt">
-                                <a href="http://unn-w21043564.newnumyspace.co.uk/webTechAssessment/homepage.html" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                                <a href="https://github.com/swq1999/toy-website" target="_blank"><i class="fa-brands fa-github" id ="git"></i></a>
-                            </div>
-                        </div>
-                    </div>
+<!-- G -->
+<section class="floor f0" id="floor-0" data-f="0" aria-labelledby="h0">
+  <div class="bay" aria-hidden="true"><i class="landing"></i></div>
+  <span class="num" aria-hidden="true">G</span>
+  <div class="wrap contact">
+    <div>
+      <h2 id="h0">Got something you want built?</h2>
+      <p class="lead">Tell me what it needs to do. If it involves AI, a web app, a sensor or all three, I’d like to hear about it.</p>
+      <p class="mail"><a href="mailto:quadrisyedw@gmail.com">quadrisyedw@gmail.com</a></p>
+      <p class="actions"><a class="btn line" href="https://www.linkedin.com/in/swq17/">LinkedIn</a> <a class="btn line" href="https://github.com/swq1999">GitHub</a> <a class="btn line" href="images/ResumeSWQ.pdf" download>Download CV</a></p>
+    </div>
+    <form id="contact-form" method="post" action="https://script.google.com/macros/s/AKfycbyTFMrfQRQfsxWDSlbrTeAG9C_HzYmRfg8vRjntek2IlnL2HpdZRfijE_zoqOoS0B-WVQ/exec">
+      <label for="c-name">Your name</label><input id="c-name" name="Name" autocomplete="name" required>
+      <label for="c-email">Your email</label><input id="c-email" name="Email" type="email" autocomplete="email" required>
+      <label for="c-msg">Message</label><textarea id="c-msg" name="Message" rows="5" required></textarea>
+      <button class="btn" type="submit">Send message</button>
+      <p id="c-status" role="status"></p>
+    </form>
+  </div>
+  <footer class="wrap"><p>© <span id="year">2026</span> Syed Wajahat Quadri</p><p>Press 1 to 5 or G on your keyboard to call the lift.</p></footer>
+</section>
+</main>
 
-                    <div class="work active">
-                        <img src="images/player.jpg">
-                        <div class="layer">
-                            <h3>Music Records Website</h3>
-                            <p>
-                                For Web Programming Module at university. (Basic CSS. Only showcases JavaScript.)
-                            </p>
-                            <div class="prnt">
-                                <a href="http://unn-w21043564.newnumyspace.co.uk/ProgDup/homepage.php" target="_blank"><i class="fa-sharp fa-solid fa-arrow-up-right-from-square"></i></a>
-                                <a href="https://github.com/swq1999/music-records-website" target="_blank"><i class="fa-brands fa-github" id ="git"></i></a>
-                            </div>
-                        </div>
-                    </div>
+<div class="hud" id="hud" hidden><canvas width="160" height="120" aria-hidden="true"></canvas><p role="status"></p><button type="button">Stop camera</button></div>
 
-                </div>
-                <a href="#header" class="btn">Back to top</a>
-            </div>
-        </div>
-        <!------------------------------------- CONTACT --------------------------------------->
-        <div id="contact">
-            <div class="container">
-                <div id="row">
-                    <div class="contact-left">
-                        <h1 class="sub-title">Contact Me</h1>
-                        <p><i class="fa-sharp fa-solid fa-envelope"></i>quadrisyedw@gmail.com</p>
-                        <div class="social-icons">
-                            <a href="https://github.com/swq1999" target="_blank"><i class="fa-brands fa-github"></i></a>
-                            <a href="https://www.linkedin.com/in/swq17/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                            <!--<a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>-->
-                        </div>
-                        
-                    </div>
-                    <div class="contact-right">
-                        <form name="submit-to-google-sheet">
-                            <input type="text" name="Name" placeholder="Your Name" required>
-                            <input type="email" name="Email" placeholder="Your Email" required>
-                            <textarea name="Message" rows="8" placeholder="Your Message"></textarea>
-                            <button type="submit" class="btn btn2">Send</button>
-                        </form>
-                        <span id="goodMsg"></span><span id="badMsg"></span>
-                    </div>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>Copyright &copy; SWQ <i class="fa-regular fa-gem"></i></p>
-            </div>
-        </div>
-        <!------------------------------------- SCRIPT ---------------------------------------->
-        
-        <script>
-            var tablinks = document.getElementsByClassName("tab-links");
-            var tabcontents = document.getElementsByClassName("tab-contents");
+<dialog id="cert"><form method="dialog"><button aria-label="Close">Close</button></form><img alt=""></dialog>
 
-            function openTab(tabname)
-            {
-                for(tablink of tablinks)
-                {
-                    tablink.classList.remove("active-link");
-                }
-                for(tabcontent of tabcontents)
-                {
-                    tabcontent.classList.remove("active-tab");
-                }
-                event.currentTarget.classList.add("active-link");
-                document.getElementById(tabname).classList.add("active-tab");
-            }
-        </script>
-
-        <!--SIDE MENU-->
-        <script>
-            var sidemenu = document.getElementById("sidemenu");
-
-            function openMenu() {
-                sidemenu.style.right = "0";
-            }
-            function closeMenu() {
-                sidemenu.style.right = "-200px";
-            }
-
-            window.addEventListener('click', function(e){
-                if (!sidemenu.contains(e.target) && (!document.getElementById('openBtn').contains(e.target)))
-                {
-                    sidemenu.style.right = "-200px";
-                }
-            });
-        </script>
-
-        <!--CONTACT FORM-->
-        <script>
-            const scriptURL = 'https://script.google.com/macros/s/AKfycbyTFMrfQRQfsxWDSlbrTeAG9C_HzYmRfg8vRjntek2IlnL2HpdZRfijE_zoqOoS0B-WVQ/exec';
-
-            const form = document.forms['submit-to-google-sheet'];
-            const goodMsg = document.getElementById("goodMsg");
-            const badMsg = document.getElementById("badMsg");
-        
-            form.addEventListener('submit', e => {
-                e.preventDefault();
-                fetch(scriptURL, {
-                    method: 'POST',
-                    body: new FormData(form)
-                })
-                .then(response => response.json()) // Parse the JSON response body
-                .then(data => {
-                    if (data.result === 'success') {
-                        goodMsg.innerHTML = "Message sent successfully"; // Success message
-                        setTimeout(() => { goodMsg.innerHTML = ""; }, 5000);
-                        form.reset();
-                    } else if (data.result === 'error') {
-                        throw new Error(data.error || 'Unknown error'); // Throw an error if the server reported an error
-                    }
-                })
-                .catch(error => {
-                    console.error('Error!', error.message);
-                    badMsg.innerHTML = "Failed to send message: " + error.message; // Display error message
-                    setTimeout(() => { badMsg.innerHTML = ""; }, 5000);
-                });
-            });
-        </script>
-
-        <!--MODAL SCRIPT-->
-        <script>
-            var viewBtns = document.querySelectorAll(".view-btn");
-          
-            var modal = document.getElementById("myModal");
-            var span = document.getElementsByClassName("close")[0];
-            var caption = document.getElementById("caption");
-            var image = document.getElementById("img");
-          
-            // Attach click event listeners to all view buttons
-            for (var i = 0; i < viewBtns.length; i++) {
-                viewBtns[i].addEventListener("click", function() {
-                image.src = this.getAttribute("data-image-src");
-                caption.innerHTML = this.getAttribute("data-image-alt");
-                modal.style.display = "block";
-              });
-            }
-            
-            span.onclick = function() {
-              modal.style.display = "none";
-            }
-          
-            window.onclick = function(event) {
-              if (event.target == modal) {
-                modal.style.display = "none";
-              }
-            }
-        </script>
-		<footer>
-		</footer>
-	</body> 
+<script type="module" src="js/site.js"></script>
+</body>
 </html>
-
-
-
