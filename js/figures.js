@@ -1,4 +1,4 @@
-import { BONES } from '../js/hand-pose.js';
+import { BONES } from './hand-pose.js';
 import { T, fit, view, loop, calm, onTheme } from './iso.js';
 
 const $ = s => document.querySelector(s);

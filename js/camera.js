@@ -1,6 +1,6 @@
 // Camera hand tracking. Loaded only when someone presses "Use my camera".
 // The runtime and model are served from this site, and no frame leaves the browser.
-import { countFingers } from '../js/hand-pose.js';
+import { countFingers } from './hand-pose.js';
 import { T, fit } from './iso.js';
 import { drawHand } from './figures.js';
 

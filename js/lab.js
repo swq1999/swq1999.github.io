@@ -1,4 +1,4 @@
-import { createLift, createDetector, DT, FLOORS } from '../js/detector.js';
+import { createLift, createDetector, DT, FLOORS } from './detector.js';
 import { T, fit, view, loop, calm, onTheme } from './iso.js';
 
 const $ = (s, el = document) => el.querySelector(s);

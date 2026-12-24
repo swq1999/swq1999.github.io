@@ -1,4 +1,4 @@
-// The 21 hand points MediaPipe uses, how they join up, and a drawn hand that counts to five.
+// The 21 hand points MediaPipe uses, how they join up, and a pose that counts to five.
 
 export const BONES = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12],
   [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
@@ -25,26 +25,6 @@ export function countingPose(ms) {
   });
   const sway = Math.sin(ms / 1500) * 0.05;
   return pts.map(([x, y]) => [x + (0.95 - y) * sway, y]);
-}
-
-export function drawHand(c, w, h, pts, { dot, bone }, live = false) {
-  const s = Math.min(w, h) * (live ? 1 : 0.88), ox = (w - s) / 2, oy = (h - s) / 2 - (live ? 0 : s * 0.03);
-  const p = live ? pts : pts.map(([x, y]) => [ox + x * s, oy + y * s]);
-  const k = live ? Math.max(3, Math.hypot(p[0][0] - p[9][0], p[0][1] - p[9][1]) / 26) : s / 64;
-  c.lineCap = c.lineJoin = 'round';
-  if (!live) {            // a soft hand shape behind the points
-    c.strokeStyle = c.fillStyle = '#56657b'; c.lineWidth = k * 6.4;
-    c.beginPath(); for (const i of [0, 1, 5, 9, 13, 17]) c.lineTo(...p[i]); c.closePath(); c.fill(); c.stroke();
-    c.lineWidth = k * 5.2;
-    c.beginPath(); for (const [a, b] of BONES) { c.moveTo(...p[a]); c.lineTo(...p[b]); } c.stroke();
-  }
-  c.strokeStyle = bone; c.lineWidth = k * 1.1;
-  c.beginPath(); for (const [a, b] of BONES) { c.moveTo(...p[a]); c.lineTo(...p[b]); } c.stroke();
-  p.forEach((q, i) => {
-    const tip = i && i % 4 === 0;
-    c.beginPath(); c.arc(q[0], q[1], k * (tip ? 1.9 : 1.35), 0, 7);
-    c.fillStyle = tip ? '#ff7a59' : dot; c.fill();
-  });
 }
 
 // Fingers held up, from real landmarks. Works at any hand rotation because it only compares distances.

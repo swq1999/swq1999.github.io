@@ -1,9 +1,9 @@
 # swq1999.github.io
 
-My portfolio, built as a building. Scrolling rides the lift from floor 5 down to the ground.
+My portfolio, built like a device. A ribbon cable runs from a 3D lift sensor down the page and plugs one wire into each section.
 [Visit it](https://swq1999.github.io/).
 
-Plain HTML, CSS and JavaScript with no build step. To run it locally:
+Plain HTML, CSS and JavaScript with no libraries and no build step. To run it locally:
 
 ```bash
 python3 -m http.server 8000
@@ -11,11 +11,15 @@ python3 -m http.server 8000
 
 | Where | What |
 | --- | --- |
-| `index.html` | All the words. Each floor is one `<section>`. |
-| `css/site.css` | Layout and the wall colour of each floor (`.f5` to `.f0`). |
-| `js/site.js` | Riding between floors, the squat counter, the contact form. |
-| `js/detector.js` | The lift simulator and floor detector on floor 4. |
-| `js/hands.js` | Camera hand tracking, loaded only when it is switched on. |
+| `index.html` | All the words, one `<section>` per wire. |
+| `css/site.css` | Layout, the dark and light themes and the seven wire colours (`--w0` to `--w6`). |
+| `js/main.js` | Navigation, quick menu, theme switch and contact form. |
+| `js/iso.js` | The small 3D drawing kit and the loop that pauses when nothing moves. |
+| `js/device.js` | The lift sensor at the top of the page. |
+| `js/lab.js`, `js/detector.js` | The lift demo, and the simulator and floor detector behind it. |
+| `js/figures.js` | The hand, the squat counter and the small project drawings. |
+| `js/camera.js`, `js/hand-pose.js` | Hand tracking, loaded only when the camera is switched on. |
+| `js/hangman.js` | The game, loaded when it is opened. |
 | `images/ResumeSWQ.pdf` | The CV behind the download buttons. Replace the file to update it. |
 
 Tests: `node tests/detector.test.mjs` and `node tests/fingers.test.mjs`.
