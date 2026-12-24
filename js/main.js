@@ -21,7 +21,8 @@ document.fonts?.ready.then(() => onTheme.forEach(f => f()));
 const parts = $$('main > section'), links = new Map($$('.bar nav a').map(a => [a.hash.slice(1), a]));
 let tops = [], current = null, queued = false;
 const place = () => {
-  queued = false; const y = scrollY + innerHeight * 0.45; let i = 0; while (i < tops.length - 1 && tops[i + 1] <= y) i++;
+  queued = false; document.body.classList.toggle('moved', scrollY > 6);
+  const y = scrollY + innerHeight * 0.45; let i = 0; while (i < tops.length - 1 && tops[i + 1] <= y) i++;
   if (parts[i].id === current) return;
   links.get(current)?.removeAttribute('aria-current'); current = parts[i].id; links.get(current)?.setAttribute('aria-current', 'true');
   parts[i].classList.add('live'); document.body.classList.toggle('at-top', i === 0);        // the signal runs down that wire once
@@ -30,6 +31,15 @@ const measure = () => { tops = parts.map(p => p.offsetTop); place(); };
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(place); } }, { passive: true });
 new ResizeObserver(measure).observe(document.body); addEventListener('resize', measure);
 $$('.bar nav a').forEach((a, i) => { a.onpointerenter = () => device.light(6 - i); a.onpointerleave = () => device.light(-1); });
+
+/* ---- experience on a phone: every job on one shared timeline that stays in view ---- */
+const jobs = $('.jobs'), lanes = document.createElement('div'); lanes.className = 'lanes';
+$$('article', jobs).forEach(job => {
+  const lane = document.createElement('b'), bar = $('.span i', job).cloneNode(); lane.append(bar); lanes.append(lane);
+  lane.onclick = () => job.scrollIntoView();
+  new IntersectionObserver(([e]) => lane.classList.toggle('on', e.isIntersecting), { rootMargin: '-45% 0px -54.9% 0px' }).observe(job);
+});
+$('.years', jobs).append(lanes); jobs.classList.add('shared');
 
 /* ---- light and dark ---- */
 function flip() {

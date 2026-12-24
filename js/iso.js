@@ -74,36 +74,32 @@ export function view(c, { yaw, pitch, s, x, y, stroke }) {
 }
 
 /* ---- running things only when they are needed ---- */
-let scrolledAt = -1e9;
-addEventListener('scroll', () => { scrolledAt = performance.now(); }, { passive: true });
-
 // Calls back right after the browser has painted the current frame.
 const channel = new MessageChannel(), waiting = [];
 channel.port1.onmessage = () => { for (const f of waiting.splice(0)) f(); };
 const painted = f => { waiting.push(f); channel.port2.postMessage(0); };
 
-// draw(seconds) runs while the element is on screen and returns false once it has settled. The loop stops there until
-// wake() is called. It waits while the page scrolls. After each drawing it measures how long the device needed and
-// rests for longer than that before the next one, so a demo can never take over a slow phone.
-export function loop(el, fps, draw, { enter, threshold = 0.25 } = {}) {
+// draw(seconds) runs for as long as any part of the element is on screen, also while the page scrolls. It returns false
+// once there is nothing left to do, and the loop stops there until wake() is called, or a number to change the frame
+// rate. A device that needs long for a drawing gets an equal rest after it, so a demo can't take over a slow phone.
+export function loop(el, fps, draw, { enter } = {}) {
   let on = false, seen = false, last = 0, cost = 0;
   const later = ms => { if (ms > 20) setTimeout(() => requestAnimationFrame(frame), ms - 8); else requestAnimationFrame(frame); };
   function frame(now) {
     if (!seen) { on = false; return; }
-    if (now - scrolledAt < 140) { last = now; later(120); return; }
     const dt = Math.min(0.12, Math.max(0, now - last) / 1000), t0 = performance.now(); last = now;
     const more = draw(dt);
     if (more === false) { on = false; return; }
     painted(() => {
       cost += (performance.now() - t0 - cost) * 0.35; if (cost > 30) slow = true;
-      later(Math.max(1000 / fps - cost, cost * 1.6));
+      later(Math.max(1000 / (more > 1 ? more : fps) - cost, cost > 12 ? cost : 0));
     });
   }
   const wake = () => { if (!on && seen) { on = true; last = performance.now() - 16; requestAnimationFrame(frame); } };
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting === seen) return;
     seen = e.isIntersecting; if (seen) { enter?.(); wake(); }
-  }, { threshold }).observe(el);
+  }).observe(el);
   return wake;
 }
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');

@@ -44,7 +44,7 @@ p{color:var(--dim);text-wrap:pretty}
 
 /* ---- bar ---- */
 .bar{position:fixed;z-index:20;inset:0 0 auto;height:var(--bar);padding:0 var(--R) 0 var(--gut);display:flex;align-items:center;gap:20px;background:var(--bg);box-shadow:0 1px var(--line);transition:box-shadow .3s}
-.at-top .bar{box-shadow:none;background:none}
+.at-top .bar{box-shadow:none}.at-top:not(.moved) .bar{background:none}
 .home{margin-right:auto;display:grid;place-items:center start;width:56px;height:48px}.home svg{width:50px;fill:currentColor}
 .bar nav{display:flex;align-self:stretch}
 .bar nav a{position:relative;display:flex;align-items:center;padding:0 13px;font-size:17px;color:var(--dim);text-decoration:none;transition:color .15s}
@@ -89,7 +89,7 @@ kbd{font:500 14px/1 "Martian Mono",monospace;border:1px solid var(--edge);border
   background:var(--hole) 14px 14px/18px 18px,var(--hole) calc(100% - 14px) 14px/18px 18px,var(--hole) 14px calc(100% - 14px)/18px 18px,var(--hole) calc(100% - 14px) calc(100% - 14px)/18px 18px,var(--board)}
 .rig{padding:clamp(48px,4vw,64px) clamp(30px,4vw,64px);display:grid;grid-template-columns:clamp(230px,20vw,320px) minmax(0,1fr) clamp(190px,16vw,250px);gap:clamp(28px,3.6vw,64px)}
 .shaft{display:grid;grid-template-columns:52px 1fr;height:440px}
-.shaft canvas{width:100%;height:calc(100% + 72px);margin:-48px 0 -24px}
+.shaft canvas{cursor:pointer;width:100%;height:calc(100% + 72px);margin:-48px 0 -24px}
 .keys{display:grid;grid-template-rows:repeat(8,1fr);gap:4px}
 .keys button{border:1px solid var(--edge);border-radius:6px;background:none;font-size:18px;transition:background .15s,color .15s,border-color .15s}
 .keys button:hover{border-color:var(--text)}.keys .to{background:var(--c);border-color:var(--c);color:var(--on-c,#16181a)}
@@ -140,6 +140,7 @@ a.row h3{text-decoration:underline;text-decoration-color:var(--edge);text-decora
 .years{position:relative;height:32px;color:var(--dim)}.years i{position:absolute;font-style:normal;padding-left:26px}.years i+i{padding-left:0}
 .jobs article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px clamp(24px,5vw,96px);padding-bottom:clamp(40px,4.4vw,68px)}
 .span{grid-column:1/-1;position:relative;height:13px;background:linear-gradient(90deg,var(--edge) 1px,transparent 0) 0/25% 100%,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.lanes{display:none}
 .span i{position:absolute;top:3px;height:7px;border-radius:2px;background:var(--dim)}.span .now{background:var(--c)}
 .jobs h3{font-size:clamp(24px,2.1vw,33px);letter-spacing:-.022em}.jobs header p{margin-top:6px}
 .tables{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,5vw,96px);padding-top:26px}
@@ -187,21 +188,52 @@ dialog:focus{outline:0}
   .hero{height:auto;min-height:0;max-height:none;padding:calc(var(--bar) + 30px) var(--R) 0 var(--C)}
   .hello{position:relative;left:0;bottom:0;width:auto}h1{font-size:clamp(56px,17.5vw,150px)}.hello .lead{margin:20px 0 22px;max-width:25em}
   #handle{position:relative;left:0;top:0;bottom:0;height:min(118vw,620px)}
-  .dock{position:relative;right:0;bottom:0;justify-content:space-between;padding-bottom:44px}
+  .dock .link{white-space:nowrap}.dock{position:relative;right:0;bottom:0;justify-content:space-between;padding-bottom:44px}
 }
+/* Phones: the same margin on both sides, with the ribbon tucked into the left one. Each demo fits one screen (--fit). */
 @media(max-width:860px){
-  :root{--g:4px;--gut:14px;--R:20px;--C:calc(var(--L) + 7*var(--g) + 18px);--bar:58px}
+  :root{--g:3px;--L:6px;--C:38px;--R:38px;--bar:58px;--fit:calc(100vh - 82px)}
+  @supports(height:1svh){:root{--fit:calc(100svh - 82px)}}
   body{font-size:17px}.loom i,.own{width:1.5px}
+  :is(.board,.list,.jobs,.tables,.end)::before{border-width:0 0 1.5px 1.5px;border-bottom-left-radius:min(14px,calc((7 - var(--n))*4px));width:calc(var(--C) - var(--L) - var(--n)*var(--g) - 7px)}
+  :is(.board,.list,.jobs,.tables,.end)::after{left:-8px;width:7px;box-shadow:inset 0 0 0 1px var(--edge),inset 3px 0 0 var(--c)}
   .bar{padding-left:var(--C)}
   .head,.three,.jobs article,.tables,.end,.duo{grid-template-columns:minmax(0,1fr)}
   .head{padding-top:84px}
-  .board{border-radius:12px}.rig{padding:44px 18px;grid-template-columns:minmax(0,1fr)}.shaft{height:400px;grid-template-columns:56px 1fr}.keys button{min-height:44px}
-  .plots canvas{height:140px}.guesses{grid-template:none;gap:0}.guesses>div{flex-direction:row;justify-content:space-between;align-items:center;padding:8px 0}.guesses dd{margin:0;gap:10px}.guesses b{font-size:52px}
-  .view{height:min(92vw,520px);border-radius:12px 12px 0 0;margin:26px 0 0}.side{padding:0 18px 44px}.tally b{font-size:112px}
-  #gym{cursor:default}
-  .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:18px 0 26px}.row canvas{grid-column:1/-1;max-width:260px}.row>span{padding-top:2px}
-  .kit dl>div{grid-template-columns:1fr}.years i:nth-child(1){padding-left:16px}.kit h3{padding-left:14px}
+  .board{border-radius:12px}
+
+  /* the lift, both graphs and all three guesses side by side */
+  .rig{height:clamp(450px,var(--fit),620px);padding:38px 14px 34px;grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.08fr);gap:14px 16px}
+  .shaft{grid-row:1/3;height:auto;grid-template:minmax(0,1fr)/36px minmax(0,1fr);gap:4px}.keys button{font-size:17px;padding:0}
+  .plots{grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;align-content:stretch}.plots figure{display:flex;flex-direction:column;min-height:0}
+  figcaption{margin-bottom:4px;font-size:16px;line-height:1.3}.plots canvas{flex:1;height:0;min-height:0}
+  .guesses{grid-column:2;grid-template:none;gap:0}.guesses>div{padding:7px 0 8px}
+  .guesses dt,.guesses span{font-size:14px;line-height:1.3}.guesses dd{margin:3px 0 0;gap:8px}.guesses b{font-size:38px}
+
+  /* the figure takes whatever height its controls leave */
+  .duo{min-height:min(var(--fit),660px);grid-template-rows:minmax(170px,1fr) auto}
+  .view{height:auto;border-radius:12px 12px 0 0;margin:20px 0 0}.side{padding:0 16px 36px;gap:12px}
+  .side .btn{align-self:stretch}.side .wide{display:none}.side p{font-size:16px;line-height:1.4}.side h3{font-size:20px}
+  .side h3+.chips{margin:0}.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}.chips button{min-width:0;padding:0}
+  #hand-msg{order:-1}.side h3:first-child{order:-3}.side .chips{order:-2}
+  .side .tally{font-size:17px}.tally b{font-size:76px}#angle{height:64px}#gym{cursor:default}.slide{gap:2px 16px}
+
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:18px 0 26px}.row canvas{grid-column:1/-1;max-width:260px;justify-self:center}
+  .row>div{grid-area:2/1/3/3}.row>span{grid-area:2/2;padding-top:2px}.row h3{padding-right:56px}
+
+  /* one timeline for all the jobs. It stays under the bar, and the job you're reading lights up */
+  .shared .years{position:sticky;z-index:2;top:var(--bar);height:auto;padding:4px 0 16px;background:var(--bg)}
+  .years i:nth-child(1){padding-left:6px}.shared .years>i{position:relative;display:inline-block;left:0!important;width:25%}
+  .shared .lanes{display:block;background:linear-gradient(90deg,var(--edge) 1px,transparent 0) 0/25% 100%}
+  .lanes b{display:block;position:relative;height:15px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+  .lanes i{position:absolute;top:4px;height:7px;padding:0!important;border-radius:2px;background:var(--dim);opacity:.55;transition:background .25s,opacity .25s}.lanes .on i{background:var(--c);opacity:1}
+  .shared .span{display:none}.shared article{padding-top:26px;padding-bottom:26px;scroll-margin-top:calc(var(--bar) + 104px)}.shared article+article{border-top:1px solid var(--line)}
+
+  .kit dl>div{grid-template-columns:1fr}.kit h3{padding-left:0}#contact-form{padding-left:0}
   .hud{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:160px}
   #palette{margin-top:8px}#palette[open]{max-height:94svh}
 }
+@media(max-width:480px){.plots figcaption span{display:none}}
+@media(max-width:860px) and (max-height:620px){.side h3+p{display:none}.guesses>div{padding:4px 0 5px}.guesses dd{margin:0}.guesses b{font-size:28px}figcaption{margin-bottom:0;font-size:15px}.plots{gap:8px}}
+@media(max-width:340px){#readout{font-size:11px;letter-spacing:-.03em}.chips button{font-size:15px}figcaption{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important}}

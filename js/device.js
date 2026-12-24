@@ -5,12 +5,12 @@ import { T, fit, view, loop, calm, onTheme } from './iso.js';
 export function startDevice(canvas, { handle, readout, toggle, logo }) {
   const s = { yaw: -0.66, pitch: 0.6, open: 0, wires: 0, hot: -1 }, goal = { yaw: -0.66, pitch: 0.6, open: 0 };
   const mark = new Path2D(logo);
-  let drift = calm.matches ? 0 : 7, drag = null, begun = false, lean = 0;
+  let drag = null, begun = false, lean = 0, sway = 0, phase = 0, idle = 9;    // idle: seconds since someone last turned it
 
   const layout = (w, h) => {
     const wide = w > 1100;
     const k = wide ? Math.min(w * 0.0032, h * 0.005, 6) : Math.min(w * 0.0066, h * 0.0033);
-    return { wide, k, x: wide ? w * 0.7 : w * 0.56, y: wide ? h * 0.7 : h - 150 };
+    return { wide, k, x: wide ? w * 0.7 : w * 0.5, y: wide ? h * 0.7 : h - 172 };
   };
 
   function pi(v, c, z) {
@@ -61,19 +61,24 @@ export function startDevice(canvas, { handle, readout, toggle, logo }) {
 
     // shadow on the desk
     v.on(-6, c => { c.fillStyle = T.line; c.globalAlpha = 0.55; c.beginPath(); c.roundRect(-52, -30, 108, 74, 9); c.fill(); c.globalAlpha = 1; });
-    // printed case, open at the top
-    const outer = v.ring(-50, -35, 100, 70, 7), inner = v.ring(-47, -32, 94, 64, 5);
+    // Printed case, open at the top. The far walls come first, then everything that sits in it, then the near walls and
+    // the near half of the rim. Nothing inside reaches past the walls, so this order is right however deep the board is.
+    const outer = v.ring(-50, -35, 100, 70, 7), inner = v.ring(-47, -32, 94, 64, 5), up = p => v.at(p[0], p[1], 28);
     v.outline(inner, 2); c.fillStyle = T.chip; c.fill(); v.band(inner, 2, 26, T.case, true);
-    const inside = zPi < 16;
-    if (inside) { pi(v, c, zPi); sensors(v, zSen); }
-    v.band(outer, 0, 28, T.case);
-    c.beginPath(); for (const p of outer) c.lineTo(...v.at(p[0], p[1], 28)); c.closePath();
-    inner.forEach((p, i) => { const q = v.at(p[0], p[1], 28); i ? c.lineTo(...q) : c.moveTo(...q); }); c.closePath();
+    c.beginPath(); for (const p of outer) c.lineTo(...up(p)); c.closePath();
+    inner.forEach((p, i) => { i ? c.lineTo(...up(p)) : c.moveTo(...up(p)); }); c.closePath();
     c.fillStyle = T.case; c.fill('evenodd'); c.strokeStyle = T.edge; c.lineWidth = 1; c.stroke();
+    if (e > 0.02) guides(v, c, 28, zLid, e);
+    pi(v, c, zPi); v.box(-44, -17, zPi + 1.6, 5, 27, 5, T.chip); sensors(v, zSen);
+    v.band(outer, 0, 28, T.case);
+    const n = outer.length, near = i => { const p = outer[i % n], q = outer[(i + 1) % n]; return (q[1] - p[1]) * Math.sin(s.yaw) + (p[0] - q[0]) * Math.cos(s.yaw) > 0; };
+    let from = 0; while (!(near(from) && !near(from + n - 1))) from++;
+    const run = [from]; for (let i = from; near(i); i++) run.push(i + 1);
+    const edge = (ring, list) => list.forEach((i, k) => { const q = up(ring[i % n]); k || ring === inner ? c.lineTo(...q) : c.moveTo(...q); });
+    c.beginPath(); edge(outer, run); edge(inner, [...run].reverse()); c.closePath(); c.fillStyle = T.case; c.fill();
+    c.strokeStyle = T.edge; c.beginPath(); edge(outer, run); c.stroke(); c.beginPath(); run.forEach(i => c.lineTo(...up(inner[i % n]))); c.stroke();
     v.onFront(35, c => { c.fillStyle = T.chip; for (let i = 0; i < 9; i++) { c.beginPath(); c.roundRect(-34 + i * 4.6, -21, 1.9, 13, 0.95); c.fill(); } });
-    if (!inside) {
-      guides(v, c, 28, zLid, e); pi(v, c, zPi); wires(v, c, w, h, k, x, wide, zPi, e); sensors(v, zSen);
-    } else wires(v, c, w, h, k, x, wide, zPi, e);
+    wires(v, c, w, h, k, x, wide, zPi);
     // lid
     v.slab(-50, -35, zLid, 100, 70, 3.4, 7, T.case);
     v.on(zLid + 3.4, c => {
@@ -103,17 +108,20 @@ export function startDevice(canvas, { handle, readout, toggle, logo }) {
     c.restore();
   }
   // Seven wires: out of the board, down past the case, along the bottom and into the margin the page hangs from.
-  function wires(v, c, w, h, k, x, wide, zPi, e) {
-    const { L, g } = loom;
-    const X0 = -42.5 - 8.5 * (1 - e), bus = v.at(-50, -35, 0)[0] - (wide ? 34 : 6);
-    if (e > 0.35) v.box(-44, -17, zPi + 1.6, 5, 27, 5, T.chip);
+  // Without room for that, on phones and tablets, they drop straight into the margin.
+  function wires(v, c, w, h, k, x, wide, zPi) {
+    const { L, g } = loom;                                       // once the board is below the rim, the wall hides where they start
+    const Z = zPi + 4.4, X0 = Z > 28 ? -44 : -50, bus = v.at(-50, -35, 0)[0] - 34;
     c.save(); if (s.wires < 1) c.setLineDash([s.wires * (w + h) * 1.25, 1e5]);
     for (let i = 0; i < 7; i++) {
-      const Y = -15.4 + i * 3.8, p = v.at(X0, Y, zPi + 4.4), q = v.at(X0 - 7, Y, zPi + 4.4);
+      const Y = -15.4 + i * 3.8, p = v.at(X0, Y, Z), q = v.at(-55, Y, Z);
       const bx = Math.max(L + 7 * g + 12, bus) + i * g - 3 * g, by = h - 22 - (6 - i) * g, gx = L + i * g + 1;
       c.beginPath(); c.moveTo(...p); c.lineTo(...q);
-      c.bezierCurveTo(q[0] - (q[0] - bx) * 0.75, q[1] - 6, bx, q[1] + 6, bx, Math.min(by - 60, q[1] + (wide ? 130 : 70)));
-      c.arcTo(bx, by, bx - 60, by, 16 + i * g); c.arcTo(gx, by, gx, h, 14 + (6 - i) * g); c.lineTo(gx, h + 2);
+      if (!wide) { const d = 34 + (6 - i) * g; c.bezierCurveTo(q[0] - (q[0] - gx) * 0.6, q[1] - 4, gx, q[1] - 4, gx, q[1] + d * 1.6); c.lineTo(gx, h + 2); }
+      else {
+        c.bezierCurveTo(q[0] - (q[0] - bx) * 0.75, q[1] - 6, bx, q[1] + 6, bx, Math.min(by - 60, q[1] + 130));
+        c.arcTo(bx, by, bx - 60, by, 16 + i * g); c.arcTo(gx, by, gx, h, 14 + (6 - i) * g); c.lineTo(gx, h + 2);
+      }
       c.strokeStyle = T.wires[i]; c.lineWidth = s.hot === i ? 4 : 2; c.stroke();
     }
     c.restore();
@@ -121,29 +129,31 @@ export function startDevice(canvas, { handle, readout, toggle, logo }) {
 
   const wake = loop(canvas, 60, dt => {
     if (s.wires < 1) s.wires = Math.min(1, s.wires + dt / 1.5);
-    if (drift > 0 && !drag) { drift -= dt; goal.yaw = -0.66 + Math.sin((7 - Math.max(0, drift)) * 0.9) * 0.13 * Math.min(1, drift); }
-    let moving = drift > 0 || s.wires < 1 || !!drag;
+    // Left alone, it keeps turning gently from side to side.
+    if (!drag) idle += dt;
+    if (!calm.matches && idle > 2.5) { sway = Math.min(0.13, sway + dt * 0.05); phase += dt * 0.8; }
+    let moving = s.wires < 1 || !!drag;
     for (const n of ['yaw', 'pitch', 'open']) {
-      const to = goal[n] + (n === 'yaw' && !drag ? lean : 0), d = to - s[n];
+      const to = n === 'yaw' && !drag ? clamp(goal.yaw + lean + Math.sin(phase) * sway, -1.42, -0.12) : goal[n], d = to - s[n];
       if (Math.abs(d) > 0.0008) { s[n] += d * (1 - Math.exp(-dt * (n === 'open' ? 4.6 : 7))); moving = true; } else s[n] = to;
     }
-    draw(); return moving;
+    draw(); return Math.abs(goal.open - s.open) > 0.01 || moving && (drag || s.wires < 1) ? true : calm.matches ? moving : 30;
   }, { enter() { if (!begun) { begun = true; if (calm.matches) { s.wires = 1; s.open = 1; } setOpen(1); } } });
 
   function setOpen(v) { goal.open = v; toggle.textContent = v ? 'Put it together' : 'Take it apart'; wake(); }
   toggle.onclick = () => setOpen(goal.open ? 0 : 1);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  handle.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: goal.yaw + lean, pitch: goal.pitch, far: 0 }; lean = 0; drift = 0; goal.yaw = drag.yaw; handle.setPointerCapture(e.pointerId); wake(); });
+  handle.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: s.yaw, pitch: s.pitch, far: 0 }; lean = sway = phase = idle = 0; goal.pitch = s.pitch; goal.yaw = drag.yaw; handle.setPointerCapture(e.pointerId); wake(); });
   handle.addEventListener('pointermove', e => {
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far = Math.max(drag.far, Math.hypot(dx, dy));
     goal.yaw = clamp(drag.yaw - dx * 0.006, -1.42, -0.12); goal.pitch = clamp(drag.pitch + dy * 0.004, 0.3, 1.05); wake();
   });
-  const drop = () => { if (drag && drag.far < 5) setOpen(goal.open ? 0 : 1); drag = null; };
+  const drop = () => { if (drag && drag.far < 5) setOpen(goal.open ? 0 : 1); drag = null; idle = 0; };
   handle.addEventListener('pointerup', drop); handle.addEventListener('pointercancel', () => { drag = null; });
   handle.addEventListener('keydown', e => {
     const step = { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key];
-    if (step) { e.preventDefault(); drift = 0; goal.yaw = clamp(goal.yaw + step[0], -1.42, -0.12); goal.pitch = clamp(goal.pitch + step[1], 0.3, 1.05); wake(); }
+    if (step) { e.preventDefault(); idle = 0; goal.yaw = clamp(goal.yaw + step[0], -1.42, -0.12); goal.pitch = clamp(goal.pitch + step[1], 0.3, 1.05); wake(); }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(goal.open ? 0 : 1); }
   });
   // It leans a little towards a mouse, like something you could pick up.

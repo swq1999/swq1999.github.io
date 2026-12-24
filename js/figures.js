@@ -36,28 +36,30 @@ export function drawHand(c, w, h, pts, live) {
 
 export function startHand(stage, say, places) {
   const up = [...UP[1]], bend = v => v * v * (3 - 2 * v), chips = [...document.querySelectorAll('.chips button')], camBtn = $('#cam-btn');
-  let n = 1, camera = null, touched = false, t = 0;
+  let n = 1, camera = null, wait = 1.3;
+  const tell = () => set(say, n ? `${n} finger${n > 1 ? 's go' : ' goes'} to ${places[n].name}` : `A fist goes to ${places[0].name}`);
   const show = () => {
     if (camera) return;
     const [c, w, h] = fit(stage), pts = OPEN.map(p => [...p]);
     for (let f = 0; f < 5; f++) for (let j = f * 4 + 1; j < f * 4 + 5; j++) pts[j] = OPEN[j].map((v, d) => FIST[j][d] + (v - FIST[j][d]) * bend(up[f]));
     drawHand(c, w, h, pts);
   };
-  const pose = k => { n = k; chips.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === k))); wake(); };
+  const pose = k => { n = k; chips.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === k))); tell(); wake(); };
   const wake = loop(stage, 40, dt => {
     if (camera) return false;
-    if (!touched && !calm.matches) { t += dt; const k = Math.min(5, 1 + Math.floor(t / 1.1)); if (k !== n) pose(k); }     // counts to five once
-    let moving = !touched && !calm.matches && t < 5.5;
+    if (!calm.matches && (wait -= dt) < 0) { wait = 1.3; say.setAttribute('aria-live', 'off'); pose((n + 1) % 6); }     // keeps counting until someone takes over
+    let moving = false;
     for (let f = 0; f < 5; f++) { const d = UP[n][f] - up[f]; if (d) { up[f] = Math.abs(d) < dt * 4 ? UP[n][f] : up[f] + Math.sign(d) * dt * 4; moving = true; } }
-    show(); return moving;
+    if (moving) show(); return !calm.matches || moving;
   }, { enter: show });
-  chips.forEach(b => { b.onclick = () => { touched = true; if (!camera) pose(+b.dataset.n); }; });
+  chips.forEach(b => { b.onclick = () => { if (camera) return; wait = 5; say.setAttribute('aria-live', 'polite'); pose(+b.dataset.n); }; });
+  tell();
   onTheme.push(show); addEventListener('resize', show);
 
   camBtn.onclick = async () => {
     if (camera) { camera.stop(); return; }
-    camBtn.disabled = true; touched = true;
-    const reset = (m = 'Tracking 21 points') => { camera = null; camBtn.textContent = 'Use my camera'; set(say, m); show(); };
+    camBtn.disabled = true; wait = 1e9; say.setAttribute('aria-live', 'polite');
+    const reset = m => { camera = null; camBtn.textContent = 'Use my camera'; wait = m ? 10 : 2; if (m) set(say, m); else tell(); show(); wake(); };
     try {
       const { startHands } = await import('./camera.js');
       camera = await startHands({ video: $('#cam'), stage, hud: $('#hud'), say: m => set(say, m), places, onStop: reset, seen: k => chips.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === k))) });
@@ -159,27 +161,31 @@ const ART = {
     v.on(0, c => { c.strokeStyle = a; c.lineWidth = 2.4; c.beginPath(); for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { c.moveTo(x * 26, y * 38); c.lineTo(x * 36, y * 38); c.lineTo(x * 36, y * 28); } c.stroke(); });
     v.box(-31, -26 + t * 50, 14, 62, 1.6, 0.8, a);
   },
-  chat(v, a, t) { bars(v, [[77, a, '77'], [79, T.case, '79']], t); },
-  yolo(v, a, t) { bars(v, [[70, a, '.70'], [70, T.case, '.70'], [65, T.case, '.65']], t); },
+  chat(v, a, t, to) { bars(v, [[77, a, '77'], [79, T.case, '79']], to ? t : 1); },
+  yolo(v, a, t, to) { bars(v, [[70, a, '.70'], [70, T.case, '.70'], [65, T.case, '.65']], to ? t : 1); },
 };
-function bars(v, list, t) {                              // heights are the real scores, from zero
+function bars(v, list, t) {                              // heights are the real scores, from zero. They drop and are measured again when it plays
   const W = 17, gap = 9, x0 = -(list.length * W + (list.length - 1) * gap) / 2;
   v.box(x0 - 8, -16, -2, -2 * x0 + 16, 32, 2, T.pcb);
   [...list.entries()].reverse().forEach(([i, [h, col, label]]) => {
-    const X = x0 + i * (W + gap), z = h * 0.62; v.box(X, -8, 0, W, W, z, col);
-    v.onFront(9, c => { c.font = '500 7px "Martian Mono", monospace'; c.textAlign = 'center'; c.fillStyle = T.ink; c.fillText(label, X + W / 2, -z + 10); });
+    const X = x0 + i * (W + gap), z = h * 0.62 * (1 - 0.8 * Math.sin(Math.PI * Math.min(1, t * (1 + i * 0.12)))); v.box(X, -8, 0, W, W, z, col);
+    v.onFront(9, c => { c.font = '500 7px "Martian Mono", monospace'; c.textAlign = 'center'; c.fillStyle = T.ink; if (z > 13) c.fillText(label, X + W / 2, -z + 10); });
   });
 }
 export function startArt() {
+  const touch = matchMedia('(hover:none)').matches;
   for (const canvas of document.querySelectorAll('[data-art]')) {
     const row = canvas.closest('.row'), art = ART[canvas.dataset.art], tall = /chat|yolo/.test(canvas.dataset.art); let t = 0, to = 0;
     const show = () => {
       const [c, w, h] = fit(canvas); if (!w) return;
       const s = Math.min(w / 122, h / 84), v = view(c, { yaw: -0.62, pitch: 0.62, s, x: w / 2, y: h / 2 + (tall ? 22 : 5) * s, stroke: T.edge });
-      art(v, T.wires[3], t);
+      art(v, T.wires[3], t, to);
     };
-    const wake = loop(canvas, 60, dt => { const d = to - t; t = Math.abs(d) < 0.01 ? to : t + d * (1 - Math.exp(-dt * 9)); show(); return t !== to; }, { threshold: 0 });
-    row.addEventListener('pointerenter', () => { to = 1; wake(); }); row.addEventListener('pointerleave', () => { to = 0; wake(); });
+    const wake = loop(canvas, 60, dt => { const d = to - t; t = Math.abs(d) < 0.01 ? to : t + d * (1 - Math.exp(-dt * (touch ? 3.6 : 7))); show(); return t !== to; }, { enter: show });
+    const play = on => { if (to !== +on) { to = +on; wake(); } };
+    for (const [name, on] of [['pointerenter', true], ['pointerleave', false]]) row.addEventListener(name, e => { if (e.pointerType === 'mouse') play(on); });
+    // There's no hovering on a phone, so it plays when its middle rises past two thirds of the way down the screen.
+    if (touch) new IntersectionObserver(([e]) => play(e.intersectionRatio >= 0.5), { rootMargin: '0px 0px -33.3% 0px', threshold: 0.5 }).observe(canvas);
     onTheme.push(show); addEventListener('resize', show);
   }
 }
