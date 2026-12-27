@@ -67,7 +67,7 @@
       <div><dt>Lift screen</dt><dd class="screen" id="screen" data-way="0"><b>3</b><svg viewBox="0 0 24 44" aria-hidden="true"><path class="up" d="M12 2 23 20H1z"/><path class="down" d="M12 42 1 24h22z"/></svg></dd></div>
     </dl>
   </div>
-  <p class="note">A simulation I can show in public, not the production code, and the drawing at the top is simplified too. Noise is typical for these sensors and the weather is sped up. The barometer sets its zero again at every stop, so the weather can’t throw it off.</p>
+  <p class="note">A simulation I can show in public, not the production code, and the drawing at the top is simplified too. Noise is typical for these sensors and the weather is sped up. The barometer is calibrated for every floor and keeps updating those readings by itself, so changes in air pressure don’t throw it off.</p>
     <div class="three">
       <div><h3>Health monitoring</h3><p>Every lift streams live readings into a time-series log, with an admin portal that shows anomalies and the state of each device.</p></div>
       <div><h3>The screen inside</h3><p>A kiosk and content system for the display in the cab. Content updates remotely and keeps running locally in containers.</p></div>

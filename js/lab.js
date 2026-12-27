@@ -5,7 +5,7 @@ const $ = (s, el = document) => el.querySelector(s);
 
 // A simulated lift with two noisy sensors, and the little screen they drive: the barometer sets the floor, the
 // accelerometer lights the arrow. The bottom floor is the ground, so floor n of the simulation is labelled n - 1.
-const label = n => n > 1 ? String(n - 1) : 'G', ways = { 1: 'Up', '-1': 'Down', 0: 'Not moving' };
+const label = n => n > 1 ? String(n - 1) : 'G', ways = { 1: 'Going up', '-1': 'Going down', 0: 'Not moving' };
 
 export function startLab(rig) {
   const PAD = 64, N = Math.round(14 / DT), lift = createLift({ floor: 2 }), det = createDetector({ floor: 2 });
