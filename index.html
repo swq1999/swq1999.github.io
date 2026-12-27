@@ -53,7 +53,7 @@
   <div class="loom" aria-hidden="true"><i style="--n:0;--k:var(--w0)"></i><i style="--n:1;--k:var(--w1)"></i><i style="--n:2;--k:var(--w2)"></i><i style="--n:3;--k:var(--w3)"></i><i style="--n:4;--k:var(--w4)"></i><i style="--n:5;--k:var(--w5)"></i></div>
   <div class="head"><i class="own" aria-hidden="true"></i>
     <h2 id="t-lift">Teaching a lift to know what floor it’s on</h2>
-    <div><p class="lead">At <a href="https://www.hnhmena.com/">H&amp;H Technology</a> I built the device above. It rides in a commercial lift and works out the floor by itself, on board, in 5 milliseconds.</p><p>Neither of its sensors can do that alone. Press a floor and watch them try.</p></div>
+    <div><p class="lead">At <a href="https://www.hnhmena.com/">H&amp;H Technology</a> I built the device above. It rides in a commercial lift and works out the floor by itself, on board, in 5 milliseconds.</p><p>The barometer works out the floor and the accelerometer works out the direction. Press a floor and watch the lift’s screen follow.</p></div>
   </div>
   <div class="board rig" id="rig">
     <div class="shaft"><div class="keys" role="group" aria-label="Send the lift to a floor"></div><canvas id="tower" aria-hidden="true"></canvas></div>
@@ -61,13 +61,13 @@
       <figure><figcaption>Accelerometer <span>feels starts and stops</span></figcaption><canvas id="plot-acc" role="img" aria-label="Live accelerometer trace. It jumps when the lift speeds up or slows down and sits near zero otherwise."></canvas></figure>
       <figure><figcaption>Barometer <span>drops as you climb, drifts with the weather</span></figcaption><canvas id="plot-baro" role="img" aria-label="Live air pressure trace. It steps down as the lift climbs and wanders slowly with the weather."></canvas></figure>
     </div>
-    <dl class="guesses">
-      <div data-g="baro"><dt>Barometer</dt><dd><b>1</b><span></span></dd></div>
-      <div data-g="accel"><dt>Accelerometer</dt><dd><b>1</b><span></span></dd></div>
-      <div data-g="both"><dt>Both together</dt><dd><b>1</b><span></span></dd></div>
+    <dl class="reads">
+      <div><dt>Barometer</dt><dd><b id="read-floor">3</b><span>floor</span></dd></div>
+      <div><dt>Accelerometer</dt><dd><b id="read-way" class="still">Not moving</b></dd></div>
+      <div><dt>Lift screen</dt><dd class="screen" id="screen" data-way="0"><b>3</b><svg viewBox="0 0 24 44" aria-hidden="true"><path class="up" d="M12 2 23 20H1z"/><path class="down" d="M12 42 1 24h22z"/></svg></dd></div>
     </dl>
   </div>
-  <p class="note">A simulation I can show in public, not the production code, and the drawing at the top is simplified too. Noise is typical for these sensors and the weather is sped up. In 2,000 simulated stops, the barometer alone was right 29% of the time, the accelerometer 2%, and both together every time.</p>
+  <p class="note">A simulation I can show in public, not the production code, and the drawing at the top is simplified too. Noise is typical for these sensors and the weather is sped up. The barometer sets its zero again at every stop, so the weather can’t throw it off.</p>
     <div class="three">
       <div><h3>Health monitoring</h3><p>Every lift streams live readings into a time-series log, with an admin portal that shows anomalies and the state of each device.</p></div>
       <div><h3>The screen inside</h3><p>A kiosk and content system for the display in the cab. Content updates remotely and keeps running locally in containers.</p></div>

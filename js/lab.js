@@ -3,12 +3,15 @@ import { T, fit, view, loop, calm, onTheme } from './iso.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 
-// A simulated lift with two noisy sensors, and three ways of guessing the floor from them.
+// A simulated lift with two noisy sensors, and the little screen they drive: the barometer sets the floor, the
+// accelerometer lights the arrow. The bottom floor is the ground, so floor n of the simulation is labelled n - 1.
+const label = n => n > 1 ? String(n - 1) : 'G', ways = { 1: 'Up', '-1': 'Down', 0: 'Not moving' };
+
 export function startLab(rig) {
-  const PAD = 56, N = Math.round(14 / DT), lift = createLift({ floor: 2 });
+  const PAD = 64, N = Math.round(14 / DT), lift = createLift({ floor: 2 }), det = createDetector({ floor: 2 });
   const acc = [], baro = [], band = [], keys = $('.keys', rig), tower = $('#tower'), plotA = $('#plot-acc'), plotB = $('#plot-baro');
-  const cells = [...rig.querySelectorAll('.guesses>div')].map(d => [d.dataset.g, d, $('b', d), $('span', d)]);
-  let det = createDetector({ floor: 2 }), out, owed = 0, rest = 0, wait = 1.6, next = 0;
+  const floor = $('#read-floor'), way = $('#read-way'), screen = $('#screen'), shown = $('b', screen);
+  let out, owed = 0, rest = 0, wait = 1.6, next = 0;
   const step = () => {
     const s = lift.step(); out = det.step(s);
     acc.push(s.acc - 9.81); baro.push(s.baro - 101325); band.push(out.moving);
@@ -20,7 +23,7 @@ export function startLab(rig) {
   const buttons = [];
   for (let n = FLOORS; n >= 1; n--) {
     const b = document.createElement('button');
-    b.type = 'button'; b.textContent = n; b.dataset.n = n; b.setAttribute('aria-label', `Send the lift to floor ${n}`);
+    b.type = 'button'; b.textContent = label(n); b.dataset.n = n; b.setAttribute('aria-label', n > 1 ? `Send the lift to floor ${n - 1}` : 'Send the lift to the ground floor');
     b.onclick = () => send(n);
     keys.append(b); buttons.push([n, b]);
   }
@@ -59,19 +62,13 @@ export function startLab(rig) {
   function render() {
     building(); plot(plotA, acc, -1.8, 1.8, [-1, 0, 1], 'm/s²'); plot(plotB, baro, -380, 100, [-300, -150, 0], 'Pa from ground');
     for (const [n, b] of buttons) b.classList.toggle('to', n === (next || lift.target));
-    const truth = Math.round(lift.floor), busy = lift.moving || out.moving;
-    for (const [k, el, num, note] of cells) {
-      const g = out[k], d = Math.abs(g - truth);
-      set(num, Math.abs(g) > 99 ? (g > 0 ? '99+' : '−99') : String(g).replace('-', '−'));
-      el.classList.toggle('off', k !== 'both' && !busy && d > 0);
-      set(note, busy ? 'moving' : d === 0 ? 'correct' : `off by ${d > 99 ? '99+' : d}`);
-    }
+    set(floor, label(out.floor)); set(shown, label(out.floor)); set(way, ways[out.dir]);
+    way.classList.toggle('still', !out.dir); screen.dataset.way = out.dir;
   }
   const wake = loop(rig, 30, dt => {
     const parked = !lift.moving && !out.moving;
     if (parked && !next && !calm.matches && rest > wait) {            // nobody is calling it, so it finds its own next floor
       const here = Math.round(lift.floor); do next = 1 + Math.floor(Math.random() * FLOORS); while (Math.abs(next - here) < 2); wait = 1.6;
-      if (Math.abs(out.accel - here) > 60) { det = createDetector({ floor: here }); next = 0; rest = 0; }     // hopelessly lost by now, so start all three afresh
     }
     if (next && parked) { lift.go(next); next = 0; }
     owed += dt; while (owed >= DT) { step(); owed -= DT; }

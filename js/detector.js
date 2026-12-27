@@ -1,4 +1,4 @@
-// A small lift simulator and three ways of guessing which floor it is on.
+// A small lift simulator, and a detector that reads the floor from the barometer and the direction from the accelerometer.
 // No DOM in here, so it can be run and tested in Node (see tests/detector.test.mjs).
 
 export const FLOOR_H = 3.6;      // metres between floors
@@ -62,40 +62,37 @@ const ema = (prev, x, tau) => prev + (x - prev) * (DT / (tau + DT));
 const toFloor = h => Math.round(h / FLOOR_H) + 1;
 
 export function createDetector({ floor = 1 } = {}) {
-  let first = true, p0 = 0;
+  let n = 0;
   let pFast = 0, pSlow = 0, pRest = 0;      // barometer at three speeds
   let aFilt = 0, aRest = 0;                 // accelerometer, and its value when parked
-  let vel = 0, hAcc = (floor - 1) * FLOOR_H;
-  let hRest = (floor - 1) * FLOOR_H, moving = false, startFor = 0, quietFor = 0, n = 0;
+  let hRest = (floor - 1) * FLOOR_H, moving = false, startFor = 0, quietFor = 0;
+  let dir = 0, braking = false, calmFor = 0;
 
   return {
+    // floor: 1 to FLOORS. dir: 1 up, -1 down, 0 not moving.
     step({ acc, baro }) {
-      if (first) {
-        first = false;
-        p0 = baro + PA_PER_M * hRest;
-        pFast = pSlow = pRest = baro;
-      }
-      n++;
+      if (!n++) pFast = pSlow = pRest = baro;
       pFast = ema(pFast, baro, 0.2);
       pSlow = ema(pSlow, baro, 0.6);
       const a = acc - G;
-
-      // 1. Barometer alone: turn pressure straight into height.
-      const hBaro = (p0 - pFast) / PA_PER_M;
-
-      // 2. Accelerometer alone: integrate twice. The tiny bias grows with time squared.
-      vel += a * DT;
-      hAcc += vel * DT;
-
-      // 3. Both. The accelerometer says when a trip starts, the barometer says how far
-      //    it went, and every stop snaps to a floor so errors never pile up.
       if (n < 25) aRest += (a - aRest) / n;
       aFilt = ema(aFilt, a - aRest, 0.15);
-      const climbing = Math.abs(pFast - pSlow) > 1.8;
+      startFor = Math.abs(aFilt) > 0.07 ? startFor + DT : 0;
+
+      // Direction, from the accelerometer. The first push says which way, the opposite push is
+      // the lift braking, and once that fades it has stopped.
+      if (!dir) { if (startFor > 0.1 && !moving) { dir = Math.sign(aFilt); braking = false; calmFor = 0; } }
+      else {
+        if (aFilt * dir < -0.2) braking = true;
+        calmFor = braking && Math.abs(aFilt) < 0.06 ? calmFor + DT : 0;
+        if (calmFor > 0.2) dir = 0;
+      }
+
+      // Floor, from the barometer. It measures the climb since the last stop. While parked the
+      // zero follows the weather, and every stop snaps to a floor so errors never pile up.
       let h = hRest;
       if (!moving) {
-        startFor = Math.abs(aFilt) > 0.07 ? startFor + DT : 0;
-        if (startFor > 0.1) { moving = true; quietFor = 0; }
+        if (dir) { moving = true; quietFor = 0; }
         else {
           pRest = ema(pRest, baro, 1);
           if (startFor === 0) aRest = ema(aRest, a, 4);
@@ -103,15 +100,15 @@ export function createDetector({ floor = 1 } = {}) {
       }
       if (moving) {
         h = hRest + (pRest - pFast) / PA_PER_M;
-        quietFor = !climbing && Math.abs(aFilt) < 0.06 ? quietFor + DT : 0;
-        if (quietFor > 0.5) {
-          moving = false; startFor = 0;
+        quietFor = !dir && Math.abs(pFast - pSlow) <= 1.8 ? quietFor + DT : 0;
+        if (quietFor > 0.3) {
+          moving = false;
           hRest = (toFloor(h) - 1) * FLOOR_H;
           h = hRest;
           pRest = pFast;
         }
       }
-      return { baro: toFloor(hBaro), accel: toFloor(hAcc), both: toFloor(h), moving };
+      return { floor: toFloor(h), dir, moving };
     },
   };
 }

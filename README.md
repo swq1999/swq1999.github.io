@@ -16,7 +16,7 @@ python3 -m http.server 8000
 | `js/main.js` | Navigation, quick menu, theme switch and contact form. |
 | `js/iso.js` | The small 3D drawing kit and the loop that pauses when nothing moves. |
 | `js/device.js` | The lift sensor at the top of the page. |
-| `js/lab.js`, `js/detector.js` | The lift demo, and the simulator and floor detector behind it. |
+| `js/lab.js`, `js/detector.js` | The lift demo, and the simulator and the floor and direction detector behind it. |
 | `js/figures.js` | The hand, the squat counter and the small project drawings. |
 | `js/camera.js`, `js/hand-pose.js` | Hand tracking, loaded only when the camera is switched on. |
 | `js/hangman.js` | The game, loaded when it is opened. |
